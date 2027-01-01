@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { showReviews } from "@/lib/site-config";
 import { Star } from "lucide-react";
 import { getReviews } from "@/data/reviews";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -6,11 +8,13 @@ import { getPageMetadata } from "@/i18n/metadata";
 import { getRequestLocale, type LocaleParams } from "@/i18n/server";
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
+  if (!showReviews) notFound();
   const locale = await getRequestLocale(params);
   return getPageMetadata(locale, getDictionary(locale).meta.pages.reviews, "/reviews");
 }
 
 export default async function ReviewsPage({ params }: { params: LocaleParams }) {
+  if (!showReviews) notFound();
   const locale = await getRequestLocale(params);
   const copy = getDictionary(locale).reviews;
   const reviews = getReviews(locale);
