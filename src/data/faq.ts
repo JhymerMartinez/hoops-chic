@@ -31,11 +31,6 @@ export const faqs: FaqItem[] = [
     answer:
       "Every order comes in Hoops Chic branded packaging, perfect for gifting as-is. Let us know on WhatsApp if you'd like a personalized note included.",
   },
-  {
-    question: "How do I know my ring size?",
-    answer:
-      "Most of our rings are designed to fit true to size 6-8 (US) with a slightly adjustable band. Message us on WhatsApp if you need help finding your fit.",
-  },
 ];
 
 const spanishFaqs: FaqItem[] = [
@@ -63,11 +58,6 @@ const spanishFaqs: FaqItem[] = [
     question: "¿Ofrecen envoltura para regalo?",
     answer:
       "Cada pedido incluye un empaque de Hoops Chic perfecto para regalar. Avísanos por WhatsApp si deseas incluir una nota personalizada.",
-  },
-  {
-    question: "¿Cómo sé cuál es mi talla de anillo?",
-    answer:
-      "La mayoría de nuestros anillos se ajustan a las tallas 6 a 8 (EE. UU.) y cuentan con una banda ligeramente ajustable. Escríbenos por WhatsApp si necesitas ayuda.",
   },
 ];
 
