@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { showGiftGuide } from "@/lib/site-config";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { getProducts } from "@/sanity/lib/catalog";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -6,11 +8,13 @@ import { getPageMetadata } from "@/i18n/metadata";
 import { getRequestLocale, type LocaleParams } from "@/i18n/server";
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
+  if (!showGiftGuide) notFound();
   const locale = await getRequestLocale(params);
   return getPageMetadata(locale, getDictionary(locale).meta.pages.giftGuide, "/gift-guide");
 }
 
 export default async function GiftGuidePage({ params }: { params: LocaleParams }) {
+  if (!showGiftGuide) notFound();
   const locale = await getRequestLocale(params);
   const dictionary = getDictionary(locale);
   const products = await getProducts(locale);

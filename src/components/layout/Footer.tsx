@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Camera, Mail } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
-import { showReviews, siteConfig } from "@/lib/site-config";
+import { showGiftGuide, showReviews, siteConfig } from "@/lib/site-config";
 import { getLocalizedPath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -49,9 +49,11 @@ export function Footer({
             <Link href={getLocalizedPath(locale, "/collections")} className="text-sm text-muted-foreground hover:text-charcoal">
               {footer.collections}
             </Link>
-            <Link href={getLocalizedPath(locale, "/gift-guide")} className="text-sm text-muted-foreground hover:text-charcoal">
-              {footer.giftGuide}
-            </Link>
+            {showGiftGuide && (
+              <Link href={getLocalizedPath(locale, "/gift-guide")} className="text-sm text-muted-foreground hover:text-charcoal">
+                {footer.giftGuide}
+              </Link>
+            )}
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="font-heading text-sm text-charcoal">{footer.brandHeading}</h4>
