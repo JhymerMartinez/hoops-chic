@@ -1,3 +1,6 @@
+// Keep sample reviews private until real customer feedback is available.
+export const showReviews = false;
+
 export const siteConfig = {
   name: "Hoops Chic",
   url: "https://hoopschic.com",
@@ -11,7 +14,7 @@ export const siteConfig = {
     { id: "giftGuide", href: "/gift-guide" },
     { id: "gallery", href: "/gallery" },
     { id: "about", href: "/about" },
-    { id: "reviews", href: "/reviews" },
+    ...(showReviews ? [{ id: "reviews", href: "/reviews" } as const] : []),
     { id: "faq", href: "/faq" },
     { id: "contact", href: "/contact" },
   ],
