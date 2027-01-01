@@ -12,7 +12,8 @@ import {
 } from "@/data/products";
 
 const productsQuery = defineQuery(`
-  *[_type == "product"] | order(coalesce(order, 9999) asc, name.en asc) {
+  *[_type == "product" && coalesce(showInCatalog, true) == true]
+    | order(coalesce(order, 9999) asc, name.en asc) {
     "id": coalesce(legacyId, _id),
     "slug": slug.current,
     "name": coalesce(name[$locale], name.en, name.es),
@@ -41,7 +42,11 @@ const categoriesQuery = defineQuery(`
     "slug": slug.current,
     "name": coalesce(name[$locale], name.en, name.es),
     "description": coalesce(description[$locale], description.en, description.es),
-    "productCount": count(*[_type == "product" && references(^._id)]),
+    "productCount": count(*[
+      _type == "product" &&
+      coalesce(showInCatalog, true) == true &&
+      references(^._id)
+    ]),
     image{
       asset,
       crop,
@@ -61,7 +66,7 @@ async function fetchProducts(locale: Locale): Promise<Product[]> {
       { next: { revalidate: 60, tags: ["products"] } },
     );
 
-    return products.length > 0 ? products : getStaticProducts(locale);
+    return products;
   } catch (error) {
     console.error("Unable to load products from Sanity; using static catalog.", error);
     return getStaticProducts(locale);
