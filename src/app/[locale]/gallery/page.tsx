@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { showGallery } from "@/lib/site-config";
 import { ProductImagePlaceholder } from "@/components/products/ProductImagePlaceholder";
 import { getCategory } from "@/data/categories";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -9,11 +11,13 @@ import type { ProductCategory } from "@/types/product";
 const categoryCycle: ProductCategory[] = ["rings", "earrings", "bracelets", "necklaces"];
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
+  if (!showGallery) notFound();
   const locale = await getRequestLocale(params);
   return getPageMetadata(locale, getDictionary(locale).meta.pages.gallery, "/gallery");
 }
 
 export default async function GalleryPage({ params }: { params: LocaleParams }) {
+  if (!showGallery) notFound();
   const locale = await getRequestLocale(params);
   const dictionary = getDictionary(locale);
 

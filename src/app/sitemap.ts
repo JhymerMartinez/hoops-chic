@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getProductSlugs } from "@/sanity/lib/catalog";
-import { showGiftGuide, showReviews, siteConfig } from "@/lib/site-config";
+import { showGallery, showGiftGuide, showReviews, siteConfig } from "@/lib/site-config";
 import { locales } from "@/i18n/config";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/shop",
     "/collections",
     ...(showGiftGuide ? ["/gift-guide"] : []),
-    "/gallery",
+    ...(showGallery ? ["/gallery"] : []),
     "/about",
     ...(showReviews ? ["/reviews"] : []),
     "/faq",
