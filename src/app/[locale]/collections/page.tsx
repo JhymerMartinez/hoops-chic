@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
+import type { StaticImageData } from "next/image";
+import rings from "./images/rings.webp";
+import earrings from "./images/earrings.webp";
+import bracelets from "./images/bracelets.webp";
+import necklaces from "./images/necklaces.webp";
 import Link from "next/link";
 import { ProductImagePlaceholder } from "@/components/products/ProductImagePlaceholder";
 import { getCategories } from "@/sanity/lib/catalog";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getPageMetadata } from "@/i18n/metadata";
 import { getRequestLocale, type LocaleParams } from "@/i18n/server";
+
+const collectionImages: Record<string, StaticImageData> = {
+  rings,
+  earrings,
+  bracelets,
+  necklaces,
+};
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = await getRequestLocale(params);
@@ -33,6 +45,7 @@ export default async function CollectionsPage({ params }: { params: LocaleParams
               category={category.slug}
               label={dictionary.common.productImage.replace("{category}", category.name.toLowerCase())}
               image={category.image}
+              fallbackImage={collectionImages[category.slug]}
               className="aspect-[3/2] transition-transform duration-300 group-hover:scale-[1.02]"
             />
             <div>

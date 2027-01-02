@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { Gem, CircleDashed, Sparkles, Link2 } from "lucide-react";
 import type { ProductCategory, ProductImage } from "@/types/product";
 import { cn } from "@/lib/utils";
@@ -19,17 +19,20 @@ export function ProductImagePlaceholder({
   category,
   label,
   image,
+  fallbackImage,
   className,
 }: {
   category: ProductCategory;
   label: string;
   image?: ProductImage;
+  fallbackImage?: StaticImageData;
   className?: string;
 }) {
   const Icon = ICONS[category] ?? Gem;
   const imageUrl = image?.asset?._ref ? getSanityImageUrl(image) : undefined;
 
-  if (imageUrl) {
+  const src = imageUrl ?? fallbackImage;
+  if (src) {
     return (
       <div
         className={cn(
@@ -38,10 +41,12 @@ export function ProductImagePlaceholder({
         )}
       >
         <Image
-          src={imageUrl}
-          alt={image?.alt || label}
+          src={src}
+          alt={imageUrl ? image?.alt || label : ""}
           fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          sizes={fallbackImage
+            ? "(min-width: 1152px) 490px, (min-width: 640px) 50vw, 100vw"
+            : "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"}
           className="object-cover"
         />
       </div>
